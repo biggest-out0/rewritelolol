@@ -5,9 +5,6 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import dev.frozenmilk.dairy.cachinghardware.CachingDcMotor;
-//mport dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
-
 public class Intake {
     private final DcMotorEx intake;
 
