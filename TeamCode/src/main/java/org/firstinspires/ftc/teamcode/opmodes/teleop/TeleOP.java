@@ -5,64 +5,37 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
+import dev.nextftc.robot.opmode.NextTeleop;
+import dev.nextftc.robot.opmode.NextOpMode;
+import dev.nextftc.robot.triggers.CommandGamepad;
 
 import java.util.List;
 
-@TeleOp()
-public class TeleOP extends LinearOpMode {
-    private Drivetrain drivetrain;
-    private Intake intake;
-    private Shooter shooter;
-    private List<LynxModule> allHubs;
-    private VoltageSensor voltageSensor;
+@NextTeleop(name = "base")
+public class TeleOP extends NextOpMode {
+    private final Robot robot;
+    public TeleOP(Robot robot) {
+        super(robot);
+        this.robot = robot;
+    }
+    CommandGamepad gp1 = new CommandGamepad(gamepad1);
     @Override
-    public void runOpMode() {
-        voltageSensor = hardwareMap.voltageSensor.iterator().next();
-
-        drivetrain = new Drivetrain(hardwareMap);
-        intake = new Intake(hardwareMap);
-        shooter = new Shooter(hardwareMap, voltageSensor);
-
-        allHubs = hardwareMap.getAll(LynxModule.class);
-        for (LynxModule hub : allHubs) {
-            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
-        }
-
-        waitForStart();
-        while (opModeIsActive()) {
-            for (LynxModule hub : allHubs) {
-                hub.clearBulkCache();
-            }
-        }
-
-        if (gamepad1.left_trigger > 0.2) {
-            intake.powerIntake();
+    public void periodic() {
+        if (gamepad1.left_trigger > 0.3) {
+            Intake.mode = Intake.IntakeMODE.ON;
         } else {
-            intake.turnoffIntake();
+            Intake.mode = Intake.IntakeMODE.OFF;
         }
-
-        if (gamepad1.right_trigger > 0.2) {
-            shooter.shoot();
+        if (gamepad1.right_trigger > 0.3) {
+            Shooter.mode = Shooter.ShooterMode.ON;
         } else {
-            shooter.off();
+            Shooter.mode = Shooter.ShooterMode.OFF;
         }
-
-        drivetrain.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x*1.1, gamepad1.right_stick_x);
-
-        if (gamepad1.left_bumper) {
-            intake.reverseIntake();
-        } else {
-            intake.turnoffIntake();
-        }
-
-        if (gamepad1.right_bumper) {
-            shooter.test();
-        } else {
-            shooter.off();
-        }
+        Drivetrain.startMecanumDrive(gamepad1);
     }
 }
