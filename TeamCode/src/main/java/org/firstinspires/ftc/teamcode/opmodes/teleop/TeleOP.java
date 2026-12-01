@@ -36,6 +36,6 @@ public class TeleOP extends NextOpMode {
         } else {
             Shooter.mode = Shooter.ShooterMode.OFF;
         }
-        Drivetrain.startMecanumDrive(gamepad1);
+        robot.drive.startMecanumDrive(gamepad1);
     }
 }

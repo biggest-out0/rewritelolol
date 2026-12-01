@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -10,19 +11,19 @@ import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.drive.DriveCommands;
 import dev.nextftc.robot.Mechanism;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.IMU;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
+import dev.nextftc.hardware.sensors.NextIMU;
 
 public class Drivetrain implements Mechanism {
-    public static NextMotor frontLeft = new NextMotor("frontleft");
-    public static NextMotor frontRight = new NextMotor("frontright");
-    public static NextMotor backLeft = new NextMotor("backleft");
-    public static NextMotor backRight = new NextMotor("backright");
+    public final NextMotor frontLeft = new NextMotor("frontleft");
+    public final NextMotor frontRight = new NextMotor("frontright");
+    public final NextMotor backLeft = new NextMotor("backleft");
+    public final NextMotor backRight = new NextMotor("backright");
 
-    public static void startMecanumDrive(Gamepad gamepad) {
+    public void startMecanumDrive(Gamepad gamepad) {
         DriveCommands.mecanumDrive(frontLeft, frontRight, backLeft, backRight, gamepad).schedule();
-    }
-
-    public void startFieldDrive(Gamepad gamepad) {
-        //DriveCommands.mecanumDriveFieldCentric(frontLeft, frontRight, backLeft, backRight, gamepad).schedule();
     }
 
     @Override

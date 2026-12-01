@@ -57,7 +57,8 @@ public class Shooter implements Mechanism {
         }
         kP = shooter.getEncoderVelocity().abs(DegreesPerSecond) <= setPoint ? kPup : kPdown;
         double currentSpeed = shooter.getEncoderVelocity().abs(DegreesPerSecond);
-        double power = ((kP * (velocity - currentSpeed)) + kV * velocity) + (kS * Math.signum(velocity));
+        //double power = ((kP * (velocity - currentSpeed)) + kV * velocity) + (kS * Math.signum(velocity));
+        double power = ((kP * (velocity - currentSpeed)) + kV * velocity);
         speed = Range.clip(power, 0, 1);
         speed = speed * nominalVoltage;
         shooter.setVoltage(Volts.of(speed));
