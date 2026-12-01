@@ -14,10 +14,10 @@ import dev.nextftc.robot.Telemetry;
 public class Shooter implements Mechanism {
     NextMotor shooter = new NextMotor("shooter");
 
-    public static double kPup = 0.17;
-    public static double kPdown = 0.0015;
+    public static double kPup = 0.18;
+    public static double kPdown = 0.005;
     //public static double kS = 0.001;
-    public static double kV = 0.00012, kP;
+    public static double kV = 0.00017, kP;
     public static double nominalVoltage = 12.0;
     public static int setPoint = 80000;
     public enum ShooterMode {
